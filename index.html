@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>北屯安康診所｜家醫與慢性病照護預約</title>
+  <style>
+    :root {
+      --bg: #f6f9f8;
+      --surface: #ffffff;
+      --surface-soft: #eef5f2;
+      --text: #182723;
+      --muted: #526761;
+      --primary: #146c5e;
+      --primary-dark: #0e4f44;
+      --border: #d7e4df;
+      --ok-bg: #e3f5ee;
+      --ok-text: #0f6848;
+      --warn-bg: #fff4e2;
+      --warn-text: #9a5300;
+      --full-bg: #fde8e8;
+      --full-text: #9b1c1c;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(20, 108, 94, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* 頂部導覽 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero 區塊 */
+    .hero {
+      padding: 36px 0 28px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #146c5e 0%, #1e8877 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .dept-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.75rem;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      margin: 0 0 20px;
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.94);
+      max-width: 660px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-light {
+      background: #ffffff;
+      color: var(--primary-dark);
+    }
+
+    .btn-light:hover {
+      background: #eef7f4;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #eef5f2;
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #e1ede8;
+    }
+
+    /* 通用區塊 */
+    section {
+      padding: 26px 0;
+    }
+
+    .section-head {
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 4px;
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    /* 醫師簡介 */
+    .doctor-role {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .info-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+
+    .info-list li + li {
+      margin-top: 6px;
+    }
+
+    /* 診次表 */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .closed-note {
+      margin-top: 10px;
+      padding: 12px 16px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    /* 預約時段與狀態標籤 */
+    .slot-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .slot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .slot-date {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .badge-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .badge-full {
+      background: var(--full-bg);
+      color: var(--full-text);
+    }
+
+    .slot-meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .slot-select-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: #ffffff;
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .slot-select-btn:hover:not(:disabled) {
+      background: var(--surface-soft);
+    }
+
+    .slot-select-btn.selected {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .slot-select-btn:disabled {
+      border-color: #cbd5d2;
+      color: #8b9a95;
+      background: #f3f6f5;
+      cursor: not-allowed;
+    }
+
+    /* 預約表單 */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #c3d4ce;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(20, 108, 94, 0.25);
+      border-color: var(--primary);
+    }
+
+    .submit-msg {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    /* 即時號碼示意 */
+    .queue-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+
+    .queue-num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    /* 免責聲明與頁尾 */
+    .disclaimer {
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: #fff9ec;
+      border: 1px solid #f2d59b;
+      border-radius: 8px;
+      color: #6b4c09;
+      font-size: 0.88rem;
+    }
+
+    footer {
+      margin-top: 24px;
+      padding: 24px 0 36px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* 手機版單欄排版 */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+
+      .grid-2,
+      .grid-3,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand" id="headerClinicName">北屯安康診所</a>
+      <nav class="nav-links">
+        <a href="#doctor">醫師簡介</a>
+        <a href="#schedule">診次表</a>
+        <a href="#slots">預約時段</a>
+        <a href="#education">衛教提醒</a>
+        <a href="#transport">交通與候診</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero 首頁 -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="dept-tag" id="heroDept">家庭醫學科・慢性病與成人預防保健</div>
+          <h1 id="heroClinicName">北屯安康診所</h1>
+          <p id="heroStatement">
+            「先聽懂您的生活作息與用藥困擾，再一起制定穩定的照護計畫。」提供清楚時段預約、慢箋追蹤與減少現場久候的社區門診服務。
+          </p>
+          <a href="#booking-form" class="btn btn-light">立即預約看診時段</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 醫師簡介 -->
+    <section id="doctor">
+      <div class="container">
+        <div class="section-head">
+          <h2>醫師簡介</h2>
+          <p>由專科醫師親自問診，協助釐清日常症狀與長期用藥重點</p>
+        </div>
+        <div class="grid-2" id="doctorCards"></div>
+      </div>
+    </section>
+
+    <!-- 3. 診次表 -->
+    <section id="schedule">
+      <div class="container">
+        <div class="section-head">
+          <h2>每週診次表</h2>
+          <p>包含一般門診、特殊診別與固定休診時段，到診前請留意時段名額</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>診次名稱</th>
+                <th>星期</th>
+                <th>看診時間</th>
+                <th>每診名額上限</th>
+              </tr>
+            </thead>
+            <tbody id="sessionTableBody"></tbody>
+          </table>
+        </div>
+        <div class="closed-note" id="closedDaysNote"></div>
+      </div>
+    </section>
+
+    <!-- 4. 預約時段與額滿狀態 -->
+    <section id="slots">
+      <div class="container">
+        <div class="section-head">
+          <h2>近期預約時段與額滿狀態</h2>
+          <p>點選「可預約」或「接近額滿」時段，即可帶入下方預約表單（預約變更會自動存入本機）</p>
+        </div>
+        <div class="grid-3" id="slotList"></div>
+      </div>
+    </section>
+
+    <!-- 預約表單（對應 PatientRequest 欄位） -->
+    <section id="booking-form">
+      <div class="container">
+        <div class="section-head">
+          <h2>線上預約登記</h2>
+          <p>填寫基本資料與看診需求，資料會自動暫存於瀏覽器 localStorage</p>
+        </div>
+        <div class="card">
+          <form id="patientRequestForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="slotSelect">選擇預約時段</label>
+                <select id="slotSelect" name="slot">
+                  <option value="">請先選擇上方可預約時段</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="patientName">姓名</label>
+                <input type="text" id="patientName" name="name" placeholder="請輸入您的姓名" required />
+              </div>
+
+              <div class="form-group">
+                <label for="patientPhone">聯絡方式（手機號碼）</label>
+                <input type="tel" id="patientPhone" name="phone" placeholder="例如：0912-345-678" required />
+              </div>
+
+              <div class="form-group">
+                <label for="chronicRefill">是否慢箋</label>
+                <select id="chronicRefill" name="chronic_refill">
+                  <option value="否（一般看診）">否（一般看診）</option>
+                  <option value="是（慢性病連續處方箋領藥／追蹤）">是（慢性病連續處方箋領藥／追蹤）</option>
+                </select>
+              </div>
+
+              <div class="form-group full">
+                <label for="symptomNote">症狀備註</label>
+                <textarea id="symptomNote" name="symptoms" rows="3" placeholder="請簡述主要不適天數、量測數值或想詢問的用藥問題"></textarea>
+              </div>
+            </div>
+
+            <div class="disclaimer">
+              <strong>提醒：</strong>本網站僅提供預約與資訊參考，不取代醫師當面診斷。若出現胸悶、呼吸困難、單側肢體無力或高燒不退等警訊，請立即前往急診就醫。
+            </div>
+
+            <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-primary">送出預約申請</button>
+              <button type="button" class="btn btn-secondary" id="clearStorageBtn">清除本機預約紀錄</button>
+            </div>
+
+            <div class="submit-msg" id="submitFeedback"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 衛教資訊與提醒規則 -->
+    <section id="education">
+      <div class="container">
+        <div class="section-head">
+          <h2>衛教資訊與預約提醒</h2>
+          <p>看診前後掌握用藥與回診重點，讓照護更安心</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>常見症狀參考</h3>
+            <ul class="info-list">
+              <li><strong>感冒與呼吸道不適：</strong>留意喉嚨痛、咳嗽天數與體溫變化，多補充水分並適度休息。</li>
+              <li><strong>血壓／血糖波動：</strong>回診前可連續記錄 3～7 天居家數值，方便醫師評估趨勢。</li>
+              <li><strong>腸胃不適：</strong>觀察飲食關聯、腹瀉頻率與是否伴隨脫水跡象。</li>
+            </ul>
+            <div class="disclaimer">
+              本網站僅提供預約與資訊參考，不取代醫師當面診斷。
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>用藥提醒</h3>
+            <ul class="info-list">
+              <li><strong>核對藥袋與劑量：</strong>服藥前確認藥名、飯前或飯後及每次顆數，勿自行增減劑量。</li>
+              <li><strong>慢性病連續處方箋：</strong>第二、三次調劑建議於處方箋給藥期間內提前預約，避免斷藥。</li>
+              <li><strong>過敏與保健品：</strong>看診時主動告知藥物過敏史或正在服用的保健食品。</li>
+            </ul>
+            <div class="disclaimer">
+              本網站僅提供預約與資訊參考，不取代醫師當面診斷。
+            </div>
+          </div>
+
+          <div class="card" id="reminderPrefsCard">
+            <h3>複診與預約提醒規則</h3>
+            <ul class="info-list" id="reminderPrefsList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 交通與候診 -->
+    <section id="transport">
+      <div class="container">
+        <div class="section-head">
+          <h2>交通方式與即時候診</h2>
+          <p>方便步行、大眾運輸與開車前往，到診前可先查看叫號進度</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>診所位置與交通</h3>
+            <p id="clinicAddressLine" style="margin: 8px 0;"></p>
+            <p id="clinicPhoneLine" style="margin: 8px 0;"></p>
+            <ul class="info-list">
+              <li><strong>公車／捷運：</strong>搭乘市區公車至「北屯文心路口」站步行約 4 分鐘，或由捷運文心中清站轉乘。</li>
+              <li><strong>停車資訊：</strong>診所側巷提供 6 席機車停放區；汽車可停放於步行 3 分鐘的「崇德文心特約停車場」。</li>
+              <li><strong>無障礙動線：</strong>一樓大廳備有輪椅坡道與寬敞候診座位。</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>即時候診號碼示意</h3>
+            <p class="slot-meta">以下為模擬即時看診進度示意，實際號碼依現場報到與看診狀況調整：</p>
+            <div class="queue-box">
+              <div>
+                <div class="slot-meta">目前看診號碼</div>
+                <div class="queue-num" id="currentQueueNumber">14 號</div>
+              </div>
+              <div style="text-align: right;">
+                <div class="slot-meta">已報到／待診人數</div>
+                <div style="font-weight: 700;" id="waitingCountText">目前約 4 位候診</div>
+              </div>
+            </div>
+            <div style="margin-top: 12px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+              <button type="button" class="btn btn-primary" id="refreshQueueBtn">更新叫號示意</button>
+              <span class="slot-meta" id="queueUpdatedTime">最後更新：剛才</span>
+            </div>
+            <div class="disclaimer">
+              本網站僅提供預約與資訊參考，不取代醫師當面診斷。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div id="footerClinicInfo"></div>
+      <div style="margin-top: 6px;">本網站僅提供預約與資訊參考，不取代醫師當面診斷。</div>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEYS = {
+      SLOTS: "ankang_clinic_slots_v1",
+      LATEST_REQUEST: "ankang_clinic_latest_request_v1",
+      REQUEST_HISTORY: "ankang_clinic_request_history_v1"
+    };
+
+    // 1. ClinicProfile 資料
+    const clinicProfile = {
+      name: "北屯安康診所",
+      department: "家庭醫學科・慢性病與成人預防保健",
+      address: "臺中市北屯區文心路四段 218 號 1 樓",
+      phone: "04-2234-5678"
+    };
+
+    // 2. Doctor 資料
+    const doctors = [
+      {
+        name: "林承宇 醫師",
+        role: "院長｜家庭醫學科專科醫師",
+        specialty: "高血壓、糖尿病、高血脂整合照護、成人預防保健、感冒與腸胃道症狀評估",
+        education: "中國醫藥大學醫學系畢業、前醫學中心家庭醫學科主治醫師",
+        philosophy: "把複雜的檢驗數值與藥單轉化成聽得懂的生活行動，陪病人穩定走過每一季。"
+      },
+      {
+        name: "陳怡靜 醫師",
+        role: "主治醫師｜家庭醫學科與預防醫學",
+        specialty: "慢箋追蹤、睡眠與壓力調適、疫苗諮詢、代謝症候群飲食與體重管理",
+        education: "高雄醫學大學醫學系畢業、家庭醫學科專科醫師、戒菸治療服務醫師",
+        philosophy: "尊重每位患者的步調，在安全與可行之間找到最貼近日常的照護方案。"
+      }
+    ];
+
+    // 3. SessionType 診次表資料
+    const sessionTypes = [
+      { name: "一般門診", day: "週一至週五", startTime: "08:30", endTime: "12:00", quota: 25 },
+      { name: "一般門診", day: "週一、週三、週五", startTime: "14:00", endTime: "17:30", quota: 25 },
+      { name: "慢性病與慢箋特別門診", day: "週二、週四", startTime: "14:00", endTime: "17:30", quota: 20 },
+      { name: "夜間門診", day: "週二、週四", startTime: "18:00", endTime: "20:30", quota: 22 },
+      { name: "成人健檢與疫苗諮詢門診", day: "週六", startTime: "09:00", endTime: "12:00", quota: 15 }
+    ];
+
+    const closedDaysText = "固定休診日：每週日下午、國定假日全日休診（遇連續假期或醫師進修將於診所公告提前說明）。";
+
+    // 4. AppointmentsSlot 預設時段資料
+    const defaultSlots = [
+      { id: "slot-1", date: "2026-11-30（週一）", period: "上午 08:30–12:00", booked: 12, capacity: 25, status: "可預約" },
+      { id: "slot-2", date: "2026-11-30（週一）", period: "下午 14:00–17:30", booked: 22, capacity: 25, status: "接近額滿" },
+      { id: "slot-3", date: "2026-12-01（週二）", period: "夜間 18:00–20:30", booked: 22, capacity: 22, status: "額滿" },
+      { id: "slot-4", date: "2026-12-02（週三）", period: "上午 08:30–12:00", booked: 9, capacity: 25, status: "可預約" },
+      { id: "slot-5", date: "2026-12-03（週四）", period: "下午 14:00–17:30", booked: 18, capacity: 20, status: "接近額滿" },
+      { id: "slot-6", date: "2026-12-05（週六）", period: "上午 09:00–12:00", booked: 15, capacity: 15, status: "額滿" }
+    ];
+
+    // 6. ReminderPreference 提醒偏好與規則資料
+    const reminderPreference = {
+      smsReminder: "預約成功與看診前一日下午發送簡訊提醒，包含報到時段與攜帶證件提示。",
+      followUpReminder: "依醫師開立之追蹤週期或慢性病連續處方箋領藥區間，提供回診時間提醒。",
+      cancellationRule: "若行程有變，請於看診前 2 小時來電或透過預約系統取消／改期；無故未到累計達 3 次，系統將提醒改以現場候位為主。"
+    };
+
+    function computeSlotStatus(booked, capacity) {
+      if (booked >= capacity) return "額滿";
+      const remaining = capacity - booked;
+      if (remaining <= 3 || booked / capacity >= 0.85) return "接近額滿";
+      return "可預約";
+    }
+
+    function loadSlots() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.SLOTS);
+        if (!raw) return defaultSlots.map((s) => ({ ...s }));
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || parsed.length === 0) return defaultSlots.map((s) => ({ ...s }));
+        return parsed.map((s) => ({
+          ...s,
+          status: computeSlotStatus(s.booked, s.capacity)
+        }));
+      } catch (err) {
+        return defaultSlots.map((s) => ({ ...s }));
+      }
+    }
+
+    function saveSlots(slots) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.SLOTS, JSON.stringify(slots));
+      } catch (err) {
+        // 忽略儲存空間受限錯誤
+      }
+    }
+
+    let appointmentSlots = loadSlots();
+
+    // 渲染 ClinicProfile
+    document.getElementById("headerClinicName").textContent = clinicProfile.name;
+    document.getElementById("heroClinicName").textContent = clinicProfile.name;
+    document.getElementById("heroDept").textContent = clinicProfile.department;
+    document.getElementById("clinicAddressLine").innerHTML = `<strong>地址：</strong>${clinicProfile.address}`;
+    document.getElementById("clinicPhoneLine").innerHTML = `<strong>預約電話：</strong>${clinicProfile.phone}`;
+    document.getElementById("footerClinicInfo").textContent =
+      `${clinicProfile.name}｜${clinicProfile.department}｜地址：${clinicProfile.address}｜電話：${clinicProfile.phone}`;
+
+    // 渲染 Doctor
+    const doctorCardsEl = document.getElementById("doctorCards");
+    doctors.forEach((doc) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <h3 style="margin: 0 0 4px;">${doc.name}</h3>
+        <div class="doctor-role">${doc.role}</div>
+        <ul class="info-list">
+          <li><strong>專長：</strong>${doc.specialty}</li>
+          <li><strong>學經歷：</strong>${doc.education}</li>
+          <li><strong>看診理念：</strong>${doc.philosophy}</li>
+        </ul>
+      `;
+      doctorCardsEl.appendChild(card);
+    });
+
+    // 渲染 SessionType 診次表
+    const sessionTableBody = document.getElementById("sessionTableBody");
+    sessionTypes.forEach((s) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong>${s.name}</strong></td>
+        <td>${s.day}</td>
+        <td>${s.startTime} – ${s.endTime}</td>
+        <td>${s.quota} 人</td>
+      `;
+      sessionTableBody.appendChild(tr);
+    });
+    document.getElementById("closedDaysNote").textContent = closedDaysText;
+
+    // 渲染 AppointmentsSlot 與預約下拉選單
+    const slotListEl = document.getElementById("slotList");
+    const slotSelectEl = document.getElementById("slotSelect");
+    const formEl = document.getElementById("patientRequestForm");
+    const submitFeedbackEl = document.getElementById("submitFeedback");
+
+    function getBadgeClass(status) {
+      if (status === "可預約") return "badge badge-ok";
+      if (status === "接近額滿") return "badge badge-warn";
+      return "badge badge-full";
+    }
+
+    function renderSlotsAndSelect(selectedSlotId = "") {
+      slotListEl.innerHTML = "";
+      const previousSelectVal = slotSelectEl.value;
+      slotSelectEl.innerHTML = `<option value="">請先選擇上方可預約時段</option>`;
+
+      appointmentSlots.forEach((slot) => {
+        slot.status = computeSlotStatus(slot.booked, slot.capacity);
+        const isFull = slot.status === "額滿" || slot.booked >= slot.capacity;
+        const remaining = Math.max(0, slot.capacity - slot.booked);
+        const isSelected = selectedSlotId === slot.id;
+
+        const card = document.createElement("div");
+        card.className = "card slot-card";
+        card.innerHTML = `
+          <div>
+            <div class="slot-top">
+              <span class="slot-date">${slot.date}</span>
+              <span class="${getBadgeClass(slot.status)}">${slot.status}</span>
+            </div>
+            <div class="slot-meta" style="margin-top: 6px;">時段：${slot.period}</div>
+            <div class="slot-meta" style="margin-top: 4px;">
+              名額上限：${slot.capacity} 人｜已預約：${slot.booked} 人（剩餘 ${remaining} 名）
+            </div>
+          </div>
+          <button
+            type="button"
+            class="slot-select-btn ${isSelected ? "selected" : ""}"
+            data-slot-id="${slot.id}"
+            ${isFull ? "disabled" : ""}
+          >
+            ${isFull ? "已額滿（無法預約）" : (isSelected ? "已選擇此時段" : "選擇此時段")}
+          </button>
+        `;
+        slotListEl.appendChild(card);
+
+        if (!isFull) {
+          const option = document.createElement("option");
+          option.value = slot.id;
+          option.textContent = `${slot.date} ${slot.period}（${slot.status}，剩餘 ${remaining} 名）`;
+          slotSelectEl.appendChild(option);
+        }
+      });
+
+      if (selectedSlotId && Array.from(slotSelectEl.options).some((o) => o.value === selectedSlotId)) {
+        slotSelectEl.value = selectedSlotId;
+      } else if (previousSelectVal && Array.from(slotSelectEl.options).some((o) => o.value === previousSelectVal)) {
+        slotSelectEl.value = previousSelectVal;
+      }
+
+      document.querySelectorAll(".slot-select-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const slotId = btn.getAttribute("data-slot-id");
+          const matched = appointmentSlots.find((s) => s.id === slotId);
+          if (!matched || matched.booked >= matched.capacity) return;
+
+          renderSlotsAndSelect(slotId);
+          document.getElementById("booking-form").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    }
+
+    renderSlotsAndSelect();
+
+    // 還原 localStorage 中最近一筆 PatientRequest 預約紀錄
+    function restoreSavedRequest() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.LATEST_REQUEST);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (!saved) return;
+
+        if (saved.name) formEl.elements["name"].value = saved.name;
+        if (saved.phone) formEl.elements["phone"].value = saved.phone;
+        if (saved.symptoms) formEl.elements["symptoms"].value = saved.symptoms;
+        if (saved.chronic_refill) formEl.elements["chronic_refill"].value = saved.chronic_refill;
+        if (saved.slotId) {
+          const slotObj = appointmentSlots.find((s) => s.id === saved.slotId);
+          if (slotObj && slotObj.booked < slotObj.capacity) {
+            renderSlotsAndSelect(saved.slotId);
+          }
+        }
+
+        submitFeedbackEl.style.display = "block";
+        submitFeedbackEl.innerHTML = `
+          <strong>已從本機（localStorage）載入上次預約紀錄：</strong><br />
+          姓名：${saved.name || "未填寫"}｜聯絡方式（phone）：${saved.phone || "未填寫"}<br />
+          預約時段：${saved.slotLabel || "未指定"}｜是否慢箋：${saved.chronic_refill || "否（一般看診）"}<br />
+          症狀備註：${saved.symptoms || "未填寫"}
+        `;
+      } catch (err) {
+        // 忽略讀取錯誤
+      }
+    }
+
+    restoreSavedRequest();
+
+    // 渲染 ReminderPreference
+    const reminderPrefsList = document.getElementById("reminderPrefsList");
+    reminderPrefsList.innerHTML = `
+      <li><strong>簡訊提醒：</strong>${reminderPreference.smsReminder}</li>
+      <li><strong>複診提醒：</strong>${reminderPreference.followUpReminder}</li>
+      <li><strong>取消規則：</strong>${reminderPreference.cancellationRule}</li>
+    `;
+
+    // 模擬即時候診號碼更新
+    let currentNum = 14;
+    const queueNumEl = document.getElementById("currentQueueNumber");
+    const waitingCountEl = document.getElementById("waitingCountText");
+    const queueUpdatedTimeEl = document.getElementById("queueUpdatedTime");
+
+    document.getElementById("refreshQueueBtn").addEventListener("click", () => {
+      currentNum += 1;
+      const waitCount = ((currentNum % 5) + 2);
+      queueNumEl.textContent = `${currentNum} 號`;
+      waitingCountEl.textContent = `目前約 ${waitCount} 位候診`;
+      const now = new Date();
+      queueUpdatedTimeEl.textContent = `最後更新：${now.toTimeString().slice(0, 5)}`;
+    });
+
+    // 預約表單送出並寫入 localStorage
+    formEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const chosenSlotId = slotSelectEl.value;
+      const matchedSlot = appointmentSlots.find((s) => s.id === chosenSlotId);
+
+      if (matchedSlot) {
+        if (matchedSlot.booked >= matchedSlot.capacity) {
+          submitFeedbackEl.style.display = "block";
+          submitFeedbackEl.innerHTML = `<strong>該時段已額滿，請改選其他可預約時段。</strong>`;
+          return;
+        }
+        matchedSlot.booked += 1;
+        matchedSlot.status = computeSlotStatus(matchedSlot.booked, matchedSlot.capacity);
+        saveSlots(appointmentSlots);
+      }
+
+      const patientRequest = {
+        slotId: matchedSlot ? matchedSlot.id : "",
+        slotLabel: matchedSlot ? `${matchedSlot.date} ${matchedSlot.period}` : "未指定時段（由診所協助安排）",
+        name: formEl.elements["name"].value.trim(),
+        phone: formEl.elements["phone"].value.trim(),
+        symptoms: formEl.elements["symptoms"].value.trim() || "未填寫",
+        chronic_refill: formEl.elements["chronic_refill"].value,
+        savedAt: new Date().toLocaleString("zh-Hant")
+      };
+
+      try {
+        localStorage.setItem(STORAGE_KEYS.LATEST_REQUEST, JSON.stringify(patientRequest));
+        const historyRaw = localStorage.getItem(STORAGE_KEYS.REQUEST_HISTORY);
+        const historyList = historyRaw ? JSON.parse(historyRaw) : [];
+        historyList.unshift(patientRequest);
+        localStorage.setItem(STORAGE_KEYS.REQUEST_HISTORY, JSON.stringify(historyList.slice(0, 20)));
+      } catch (err) {
+        // 忽略儲存錯誤
+      }
+
+      renderSlotsAndSelect(matchedSlot && matchedSlot.booked < matchedSlot.capacity ? matchedSlot.id : "");
+
+      submitFeedbackEl.style.display = "block";
+      submitFeedbackEl.innerHTML = `
+        <strong>已收到您的預約申請並存入本機（localStorage）：</strong><br />
+        姓名：${patientRequest.name}｜聯絡方式（phone）：${patientRequest.phone}<br />
+        預約時段：${patientRequest.slotLabel}｜是否慢箋：${patientRequest.chronic_refill}<br />
+        症狀備註：${patientRequest.symptoms}
+      `;
+    });
+
+    // 清除 localStorage 預約紀錄並還原預設時段名額
+    document.getElementById("clearStorageBtn").addEventListener("click", () => {
+      try {
+        localStorage.removeItem(STORAGE_KEYS.SLOTS);
+        localStorage.removeItem(STORAGE_KEYS.LATEST_REQUEST);
+        localStorage.removeItem(STORAGE_KEYS.REQUEST_HISTORY);
+      } catch (err) {
+        // 忽略清除錯誤
+      }
+      appointmentSlots = defaultSlots.map((s) => ({ ...s }));
+      formEl.reset();
+      renderSlotsAndSelect();
+      submitFeedbackEl.style.display = "block";
+      submitFeedbackEl.innerHTML = `<strong>已清除本機預約紀錄並還原預設時段名額。</strong>`;
+    });
+  </script>
+</body>
+</html>
